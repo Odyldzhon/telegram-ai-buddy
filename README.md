@@ -74,7 +74,10 @@ table with `vector(1536)` embeddings, an HNSW cosine-similarity index, and
 indexes on `created_at` / `(author, created_at)`; plus `scheduled_task`
 (unique indexed `name`, `prompt`, Spring 6-field `schedule` cron evaluated in
 `BOT_AI_TRIGGER_TIME_ZONE`, `status` ENABLED/DISABLED, `last_execution_at`),
-seeded with `daily-joke` (08:00) and `daily-news` (08:05). The model manages
+seeded with `daily-joke` (08:00) and `daily-news` (08:05). The prompts of
+these two tasks are re-applied from `schema.sql` on every startup, so edit them
+there (changes made from chat are lost on restart; schedule and status are
+kept). The model manages
 tasks from chat via the `ScheduledTaskTools` tool functions. The script is
 idempotent and is applied by the app on every startup (`spring.sql.init`), so
 existing databases are migrated automatically.

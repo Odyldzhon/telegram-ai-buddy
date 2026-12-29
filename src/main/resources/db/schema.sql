@@ -55,29 +55,25 @@ INSERT INTO scheduled_task (name, prompt, schedule, status) VALUES
 ),
 (
     'daily-news',
-    'Post a news digest to the Telegram group.
-Use network search abilities to view important info from the last 24 hours (relative to the current date given above) and post a digest to the Telegram chat.
-The events should have happened in the last 24 hours, not just the publication date of the articles. Except it is kind of analysis for previous events.
-Cover financial, technological, and politically important news, if source is not reliable, mention it.
-Make sure that you do not fetch news from the cache or outdated information.
-Look for funny news as well.
-Add in the end financial info but format it well and keep it short, maybe use icons/emojis to make it more readable. Include the following financial info:
-- USD to EUR exchange rate (weekly and daily)
-- USD to UAH exchange rate (weekly and daily)
-- USD to PLN exchange rate (weekly and daily)
-- BTC to USD exchange rate (weekly and daily)
-- SP500 index value change in percentage (weekly and daily)
-- Nasdaq index value change in percentage (weekly and daily)
-- Gold price per ounce change in percentage (weekly and daily)
-- Oil price per barrel change in percentage (weekly and daily)
+    'Post a short news digest to the Telegram group.
+Search for important events from the last 24 hours (relative to the current date given above): financial, technological, politically important, and one funny one.
+The events themselves must have happened in the last 24 hours (analysis of earlier events is fine). Do not use cached or outdated information. Mention if a source is not reliable.
 
-Rules:
-- Keep it conversational; length can vary depending on how many important items there are.
-- For each item, mention why it matters, not just the headline if it is not obvious.
-- Links are optional; include them only when they add clear value.',
+Add a compact financial block at the end, one line per item as "emoji name: value | day % | week %":
+- USD/EUR, USD/UAH, USD/PLN, BTC/USD (rate and change)
+- S&P 500, Nasdaq, gold (per ounce), oil (per barrel) (change)
+
+Length rules (strict, they override any wish to be thorough):
+- The whole digest, financial block included, must be at most 1800 characters.
+- At most 5 news items plus 1 funny one. Pick only the most important; drop the rest.
+- Each item is one short sentence, two at most. Add why it matters only if not obvious, in a few words.
+- No intro, no outro, no section commentary.
+- Links are optional; include at most 2, only when they add clear value.',
     '0 5 8 * * *',
     'ENABLED'
 )
-ON CONFLICT (name) DO NOTHING;
+-- The prompts above are the source of truth: they are re-applied on every start.
+-- Schedule, status and run count are left as they are.
+ON CONFLICT (name) DO UPDATE SET prompt = EXCLUDED.prompt;
 
 
