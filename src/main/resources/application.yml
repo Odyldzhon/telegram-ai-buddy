@@ -30,7 +30,7 @@ spring:
         api-key: "${GEMINI_API_KEY}"
         chat:
           google-search-retrieval: true
-          model: gemini-4-argon
+          model: gemini-4-carbon
           max-output-tokens: 10000
           include-server-side-tool-invocations: true
           thinking-level: high
